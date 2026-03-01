@@ -1,0 +1,211 @@
+/* Classic theme: warm, timeless */
+:root {
+  --classic-bg: #f5f0e6;
+  --classic-card: #fffef9;
+  --classic-primary: #5c4033;
+  --classic-secondary: #6b5344;
+  --classic-accent: #2d4a3e;
+  --classic-text: #2c2416;
+  --classic-border: #c4b8a8;
+  --classic-btn: #3d5a4c;
+  --classic-btn-hover: #2d4a3e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  background: var(--classic-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--classic-text);
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Animation overlay - behind content but above background */
+.animation-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.greeting-card {
+  background: var(--classic-card);
+  border: 1px solid var(--classic-border);
+  border-radius: 6px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 4px 20px rgba(44, 36, 22, 0.08);
+  max-width: 420px;
+  width: 100%;
+}
+
+.greeting-card label {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--classic-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.greeting-card input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid var(--classic-border);
+  color: var(--classic-text);
+  margin-bottom: 1.25rem;
+  border-radius: 4px;
+}
+
+.greeting-card input::placeholder {
+  color: #9a8f7f;
+}
+
+.greeting-card input:focus {
+  outline: none;
+  border-color: var(--classic-accent);
+  box-shadow: 0 0 0 2px rgba(45, 74, 62, 0.15);
+}
+
+.greet-btn {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--classic-btn);
+  border: 1px solid var(--classic-accent);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.greet-btn:hover {
+  background: var(--classic-btn-hover);
+}
+
+.greet-btn:active {
+  background: #243d32;
+}
+
+.greeting-message {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  font-size: 1.25rem;
+  color: var(--classic-accent);
+  text-align: center;
+  min-height: 2.5rem;
+  word-break: break-word;
+}
+
+.greeting-message.visible {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animation-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glowing-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200vmax;
+  height: 200vmax;
+  margin-left: -100vmax;
+  margin-top: -100vmax;
+  pointer-events: none;
+}
+
+.glowing-burst-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  margin-left: -50px;
+  margin-top: -50px;
+  border-radius: 50%;
+  border: 4px solid var(--classic-accent);
+  opacity: 0;
+  animation: burstRing 1.8s ease-out forwards;
+}
+
+.glowing-burst-ring.ring-1 { animation-delay: 0s; }
+.glowing-burst-ring.ring-2 { animation-delay: 0.15s; }
+.glowing-burst-ring.ring-3 { animation-delay: 0.3s; }
+
+.glowing-burst-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  margin-top: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 74, 62, 0.6) 0%, var(--classic-btn) 40%, transparent 70%);
+  opacity: 0;
+  animation: burstCore 0.5s ease-out forwards;
+}
+
+@keyframes burstRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.9;
+    width: 100px;
+    height: 100px;
+    margin-left: -50px;
+    margin-top: -50px;
+    border-color: var(--classic-accent);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(40);
+    opacity: 0;
+    width: 100px;
+    height: 100px;
+    margin-left: -50px;
+    margin-top: -50px;
+    border-color: var(--classic-btn);
+  }
+}
+
+@keyframes burstCore {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
